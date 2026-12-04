@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same Page: try the app</title>
+<style>
+  * { font-family: 'Times New Roman', Times, serif !important; }
+  html { color-scheme: light; } html, body { margin: 0; background: #EAF0F8; color: #1E1C2A; }
+  a { color: #2E6DB4; }
+  .wrap { min-height: 100vh; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: center; padding: 32px 24px; }
+  .intro { flex: 0 1 400px; display: flex; flex-direction: column; gap: 18px; }
+  .intro h1 { margin: 0; font-size: 56px; line-height: 1; color: #1D4E80; }
+  .intro p { margin: 0; font-size: 19px; line-height: 1.5; }
+  .flows { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+  .flows h2 { margin: 0; font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; color: #5D5A6E; }
+  .flow { display: block; text-decoration: none; background: #FFFFFF; border: 1px solid #D6DEEA; border-radius: 14px; padding: 12px 16px; color: #1E1C2A; }
+  .flow:hover, .flow:focus-visible { border-color: #2E6DB4; }
+  .flow b { display: block; font-size: 18px; color: #1D4E80; }
+  .flow span { font-size: 15px; color: #5D5A6E; }
+  .flow.on { border: 2px solid #2E6DB4; padding: 11px 15px; }
+  .note { font-size: 14px !important; color: #5D5A6E; font-style: italic; }
+  .phone { flex: 0 0 auto; background: #1E1C2A; padding: 12px; border-radius: 54px; box-shadow: 0 24px 60px rgba(29,78,128,0.28); }
+  .screenbox { width: 390px; height: 844px; border-radius: 42px; overflow: hidden; background: #F3F6FB; position: relative; }
+  .screen[hidden] { display: none; }
+  textarea, input[type=text] { color: #1E1C2A; }
+  #rvNoticed, #cmpMeant, #cmpTook { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  textarea::placeholder, input::placeholder { color: #76738A; }
+  button { cursor: pointer; }
+  .toast { position: absolute; left: 20px; right: 20px; bottom: 96px; background: #1E1C2A; color: #FFFFFF; font-size: 15px; line-height: 1.4; padding: 12px 16px; border-radius: 12px; text-align: center; opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; pointer-events: none; z-index: 5; }
+  .toast.show { opacity: 1; transform: none; }
+  .step { font-size: 15px; color: #5D5A6E; text-align: center; margin-top: 10px; }
+  @media (max-width: 520px) {
+    .wrap { padding: 16px 8px; gap: 24px; }
+    .intro h1 { font-size: 44px; }
+    .phone { padding: 0; background: none; box-shadow: none; border-radius: 0; }
+    .screenbox { border-radius: 24px; box-shadow: 0 10px 30px rgba(29,78,128,0.2); }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="intro">
+    <h1>Same Page</h1>
+    <p>A 30-day check-in programme that helps couples see where their versions of the same day differ.</p>
+    <ol style="margin: 0; padding-left: 22px; font-size: 19px; line-height: 1.5; display: flex; flex-direction: column; gap: 6px">
+      <li>Tap the blue button at the bottom of each screen to go to the next step.</li>
+      <li>Tap the arrow in the top left to go back.</li>
+      <li>Tap numbers, days and boxes to choose answers, and type in any answer box.</li>
+      <li>To start a different task, choose one below.</li>
+    </ol>
+    <nav class="flows" aria-label="Tasks">
+      <h2>Try a task</h2>
+      <a class="flow" href="#today" data-flow="today rate moments locked reveal"><b>Daily check-in</b><span>Rate yesterday, note small moments, then reveal both answers together.</span></a>
+      <a class="flow" href="#debrief1" data-flow="debrief1 debrief2 debrief3"><b>Conflict debrief</b><span>After something felt off: each partner’s perspective, then compare.</span></a>
+      <a class="flow" href="#obslist" data-flow="obslist obsswap"><b>Weekly Observation List</b><span>Note what your partner did well, then swap lists on Sunday.</span></a>
+    </nav>
+    <p class="note">A prototype for a class project. Nothing you type is saved or sent anywhere.</p>
+  </div>
+  <div>
+    <div class="phone">
+      <div class="screenbox" id="screenbox">
+<section class="screen" id="s-today" data-route="today" hidden>
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F6FB; color: #1E1C2A; font-family: 'Times New Roman', Times, serif; display: flex; flex-direction: column">
+  <div style="flex-grow: 1; padding: 22px 20px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <div style="font-family: 'Times New Roman', Times, serif; font-weight: 700; font-size: 18px; letter-spacing: -0.2px; font-style: italic">Same Page</div>
+
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <div style="font-size: 13px; font-weight: 700; color: #2E6DB4; letter-spacing: 0.6px; text-transform: uppercase">Week 2</div>
+      <h1 style="margin: 0; font-family: 'Times New Roman', Times, serif; font-weight: 700; font-size: 34px; line-height: 1.05; letter-spacing: -0.6px">Day 12 of 30</h1>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 10px; border: 1px solid #E2E0EA">
+      <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; justify-items: center">
+        <div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: #2E6DB4; border: 2px solid #2E6DB4"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: #2E6DB4; border: 2px solid #2E6DB4"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: #2E6DB4; border: 2px solid #2E6DB4"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: #2E6DB4; border: 2px solid #2E6DB4"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: #2E6DB4; border: 2px solid #2E6DB4"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: #2E6DB4; border: 2px solid #2E6DB4"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: #2E6DB4; border: 2px solid #2E6DB4"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: #2E6DB4; border: 2px solid #2E6DB4"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: #2E6DB4; border: 2px solid #2E6DB4"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: #2E6DB4; border: 2px solid #2E6DB4"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: #2E6DB4; border: 2px solid #2E6DB4"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: #FFFFFF; border: 2px solid #2E6DB4; box-shadow: 0 0 0 3px #CFE0F5"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: transparent; border: 2px solid #D6D3E0"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: transparent; border: 2px solid #D6D3E0"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: transparent; border: 2px solid #D6D3E0"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: transparent; border: 2px solid #D6D3E0"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: transparent; border: 2px solid #D6D3E0"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: transparent; border: 2px solid #D6D3E0"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: transparent; border: 2px solid #D6D3E0"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: transparent; border: 2px solid #D6D3E0"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: transparent; border: 2px solid #D6D3E0"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: transparent; border: 2px solid #D6D3E0"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: transparent; border: 2px solid #D6D3E0"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: transparent; border: 2px solid #D6D3E0"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: transparent; border: 2px solid #D6D3E0"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: transparent; border: 2px solid #D6D3E0"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: transparent; border: 2px solid #D6D3E0"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: transparent; border: 2px solid #D6D3E0"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: transparent; border: 2px solid #D6D3E0"></div>
+<div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; background: transparent; border: 2px solid #D6D3E0"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 13px; color: #5D5A6E"><span><strong style="color: rgb(30, 28, 42)">11-day streak</strong></span>
+        <span>18 to go</span>
+      </div>
+    </div>
+    <div style="background: #FDF4CF; border-radius: 16px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+      <div style="font-size: 14px; line-height: 1.45; color: #3D3000"><strong>Your Partner checked in at 10:00 am.</strong> Their answers stay hidden until you've finished yours.</div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <div style="font-size: 13px; font-weight: 700; color: #5D5A6E; letter-spacing: 0.6px; text-transform: uppercase">Today's tasks</div>
+      <div style="background: #FFFFFF; border: 2px solid #2E6DB4; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <div style="font-weight: 700; font-size: 17px">Daily check-in</div>
+
+        </div>
+        <div style="font-size: 14px; line-height: 1.45; color: #5D5A6E">Rate how connected you felt yesterday, then note one moment from each side.</div>
+        <a href="#rate" style="display: flex; justify-content: center; align-items: center; height: 44px; border-radius: 14px; background: #2E6DB4; color: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none">Start check-in</a>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #E2E0EA; border-radius: 18px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 3px">
+          <div style="font-weight: 700; font-size: 15px">Conflict debrief</div>
+          <div style="font-size: 13px; line-height: 1.4; color: #5D5A6E">Opens if either of you logs something that felt off.</div>
+        </div>
+        <div style="font-size: 12px; font-weight: 700; color: #5D5A6E; background: #E8EEF6; border-radius: 999px; padding: 6px 10px; white-space: nowrap">Not today</div>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #E2E0EA; border-radius: 18px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 3px">
+          <div style="font-weight: 700; font-size: 15px">Observation List</div>
+          <div style="font-size: 13px; line-height: 1.4; color: #5D5A6E">3 moments logged so far</div>
+        </div>
+        <a href="#obslist" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #2E6DB4; background: #FFFFFF; color: #2E6DB4; font-family: inherit; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; text-decoration: none">Add one</a>
+      </div>
+    </div>
+  </div>
+  <nav aria-label="Main" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #E2E0EA; background: #FFFFFF; padding: 6px 8px 14px">
+    <a href="#today" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; font-size: 11px; font-weight: 700; color: #2E6DB4; text-decoration: none">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l3 3 5-6"></path></svg>Today</a>
+    <a href="#" data-toast="Previous days aren’t part of this trial." style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; font-size: 11px; color: #5D5A6E; text-decoration: none">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"></path></svg>Previous days</a>
+    <a href="#obslist" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; font-size: 11px; color: #5D5A6E; text-decoration: none">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>Observations</a>
+    <a href="#" data-toast="Settings aren’t part of this trial." style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; font-size: 11px; color: #5D5A6E; text-decoration: none">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>Settings</a>
+  </nav>
+</div>
+</section>
+<section class="screen" id="s-rate" data-route="rate" hidden>
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F6FB; color: #1E1C2A; font-family: 'DM Sans', system-ui, sans-serif; padding: 20px 20px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <a href="#today" aria-label="Back to today" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #FFFFFF; border: 1px solid #E2E0EA; color: #1E1C2A">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </a>
+    <div style="font-size: 13px; font-weight: 700; color: #5D5A6E">Step 1 of 2</div>
+    <div style="width: 44px"></div>
+  </div>
+  <div style="height: 6px; border-radius: 3px; background: #E2E0EA; display: flex"><div style="width: 50%; background: #2E6DB4; border-radius: 3px"></div></div>
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; letter-spacing: -0.4px">How connected did you feel to your partner yesterday?</h1>
+    <div style="font-size: 14px; line-height: 1.45; color: #5D5A6E">There's no right answer.</div>
+  </div>
+  <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+    <legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Connection rating, 1 to 5</legend>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+      <button type="button" aria-pressed="false" data-conn="1" style="height: 64px; border-radius: 14px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 22px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #1E1C2A">1</button>
+<button type="button" aria-pressed="false" data-conn="2" style="height: 64px; border-radius: 14px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 22px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #1E1C2A">2</button>
+<button type="button" aria-pressed="false" data-conn="3" style="height: 64px; border-radius: 14px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 22px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #1E1C2A">3</button>
+<button type="button" aria-pressed="true" data-conn="4" style="height: 64px; border-radius: 14px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 22px; border: 2px solid #2E6DB4; background: #2E6DB4; color: #FFFFFF">4</button>
+<button type="button" aria-pressed="false" data-conn="5" style="height: 64px; border-radius: 14px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 22px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #1E1C2A">5</button>
+    </div>
+    <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5D5A6E"><span>Distant</span><span>Okay</span><span>Really close</span></div>
+    <div style="font-size: 14px; font-weight: 700; color: #2E6DB4; text-align: center; padding-top: 2px" id="connLabel">4 · Close</div>
+  </fieldset>
+  <div style="background: #FFFFFF; border: 1px solid #E2E0EA; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <div style="font-weight: 700; font-size: 15px">Physical closeness</div>
+      <div style="font-size: 12px; font-weight: 700; color: #5D5A6E">Optional</div>
+    </div>
+    <div style="font-size: 13px; line-height: 1.45; color: #5D5A6E">How physically close did you feel? Any type of physical connection can count.</div>
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+      <button type="button" style="height: 44px; border-radius: 12px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #1E1C2A; font-family: inherit; font-weight: 700; font-size: 15px">1</button>
+      <button type="button" style="height: 44px; border-radius: 12px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #1E1C2A; font-family: inherit; font-weight: 700; font-size: 15px">2</button>
+      <button type="button" aria-pressed="true" style="height: 44px; border-radius: 12px; border: 2px solid #2E6DB4; background: #E3EEFA; color: #1D4E80; font-family: inherit; font-weight: 700; font-size: 15px">3</button>
+      <button type="button" style="height: 44px; border-radius: 12px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #1E1C2A; font-family: inherit; font-weight: 700; font-size: 15px">4</button>
+      <button type="button" style="height: 44px; border-radius: 12px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #1E1C2A; font-family: inherit; font-weight: 700; font-size: 15px">5</button>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #5D5A6E">
+      <span>You can switch this question off in Settings.</span>
+      <button type="button" style="height: 44px; padding: 0 4px; border: 0; background: transparent; color: #2E6DB4; font-family: inherit; font-weight: 700; font-size: 13px; text-decoration: underline" data-toast="Physical closeness skipped for today.">Skip</button>
+    </div>
+  </div>
+  <div style="background: #FFFFFF; border: 1px solid #E2E0EA; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+    <label style="display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.45; cursor: pointer">
+      <input id="extChk" type="checkbox" checked="" style="width: 22px; height: 22px; margin: 0; accent-color: #2E6DB4; flex-shrink: 0">
+      <span><strong>There were external factors impacting our relationship this week.</strong></span>
+    </label>
+    <label for="outside" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">What was it? (optional)</label>
+    <input id="outside" type="text" value="Midterm on Tuesday" placeholder="What was it? (optional)" style="height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid #D6D3E0; padding: 0 12px; font-family: inherit; font-size: 14px; color: #1E1C2A; background: #F9F9FB">
+  </div>
+  <a href="#moments" style="display: flex; justify-content: center; align-items: center; height: 52px; border-radius: 14px; background: #2E6DB4; color: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none">Next</a>
+</div>
+</section>
+<section class="screen" id="s-moments" data-route="moments" hidden>
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F6FB; color: #1E1C2A; font-family: 'DM Sans', system-ui, sans-serif; padding: 24px 20px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <a href="#rate" aria-label="Back to step 1" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #FFFFFF; border: 1px solid #E2E0EA; color: #1E1C2A">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </a>
+    <div style="font-size: 13px; font-weight: 700; color: #5D5A6E">Step 2 of 2</div>
+    <div style="width: 44px"></div>
+  </div>
+  <div style="height: 6px; border-radius: 3px; background: #2E6DB4"></div>
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; letter-spacing: -0.4px">The small moments</h1>
+    <div style="font-size: 14px; line-height: 1.45; color: #5D5A6E">What small things did you and your partner do this week to make you feel more connected?</div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <label for="mine" style="font-weight: 700; font-size: 15px">How did your partner support you this week?</label>
+    <textarea id="mine" rows="1" style="box-sizing: border-box; border-radius: 12px; border: 1px solid #D6D3E0; padding: 9px 12px; font-family: inherit; font-size: 14px; line-height: 1.4; color: #1E1C2A; background: #FFFFFF; resize: none" placeholder="Your answer here"></textarea>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <label for="theirs" style="font-weight: 700; font-size: 15px">How did you support your partner this week?</label>
+    <textarea id="theirs" rows="1" style="box-sizing: border-box; border-radius: 12px; border: 1px solid #D6D3E0; padding: 9px 12px; font-family: inherit; font-size: 14px; line-height: 1.4; color: #1E1C2A; background: #FFFFFF; resize: none" placeholder="Your answer here"></textarea>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <label for="good" style="font-weight: 700; font-size: 15px">Any good news to tell your partner? <span style="font-weight: 400; color: #5D5A6E">(optional)</span></label>
+    <textarea id="good" rows="1" style="box-sizing: border-box; border-radius: 12px; border: 1px solid #D6D3E0; padding: 9px 12px; font-family: inherit; font-size: 14px; line-height: 1.4; color: #1E1C2A; background: #FFFFFF; resize: none" placeholder="Could be big or small"></textarea>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <label for="discuss" style="font-weight: 700; font-size: 15px">Anything you need to discuss with your partner?</label>
+    <textarea id="discuss" rows="1" style="box-sizing: border-box; border-radius: 12px; border: 1px solid #D6D3E0; padding: 9px 12px; font-family: inherit; font-size: 14px; line-height: 1.4; color: #1E1C2A; background: #FFFFFF; resize: none" placeholder="Your answer here"></textarea>
+  </div>
+  <fieldset style="border: 1px solid #E2E0EA; border-radius: 18px; margin: 0; padding: 14px 16px; background: #FFFFFF; display: flex; flex-direction: column; gap: 8px">
+    <legend style="float: left; width: 100%; padding: 0; margin-bottom: 4px; font-weight: 700; font-size: 15px">Did anything feel off today?</legend>
+    <label style="display: flex; gap: 10px; align-items: center; min-height: 32px; font-size: 14px; cursor: pointer"><input type="radio" data-off="no" name="off" checked="" style="width: 20px; height: 20px; margin: 0; accent-color: #2E6DB4">No</label>
+    <label style="display: flex; gap: 10px; align-items: center; min-height: 32px; font-size: 14px; cursor: pointer"><input type="radio" data-off="off" name="off" style="width: 20px; height: 20px; margin: 0; accent-color: #2E6DB4"><span>Yes, something felt off.</span></label>
+    <label style="display: flex; gap: 10px; align-items: center; min-height: 32px; font-size: 14px; cursor: pointer"><input type="radio" data-off="argument" name="off" style="width: 20px; height: 20px; margin: 0; accent-color: #2E6DB4"><span>Yes, we had an argument or disagreement.<br></span></label>
+    <div style="font-size: 12px; line-height: 1.45; color: #5D5A6E">Either "yes" will add a debrief section to your disclosure tonight.</div>
+  </fieldset>
+  <a href="#locked" style="display: flex; justify-content: center; align-items: center; gap: 8px; height: 52px; border-radius: 14px; background: #2E6DB4; color: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none; flex-shrink: 0">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Submit my answers<br></span></a>
+</div>
+</section>
+<section class="screen" id="s-locked" data-route="locked" hidden>
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F6FB; color: #1E1C2A; font-family: 'DM Sans', system-ui, sans-serif; padding: 24px 20px 28px; display: flex; flex-direction: column; gap: 20px">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <a href="#today" aria-label="Back to today" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #FFFFFF; border: 1px solid #E2E0EA; color: #1E1C2A">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+    </a>
+    <div style="font-size: 13px; font-weight: 700; color: #5D5A6E">Day 12</div>
+    <div style="width: 44px"></div>
+  </div>
+  <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 28px; text-align: center">
+    <div style="display: flex; align-items: center">
+      <div style="width: 112px; height: 112px; border-radius: 50%; background: #2E6DB4; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 4px solid #F3F6FB">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+        <span style="font-size: 13px; font-weight: 700">You</span>
+      </div>
+      <div style="width: 112px; height: 112px; border-radius: 50%; background: #F2C94C; color: #3D3000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin-left: -20px; border: 4px solid #F3F6FB">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+        <span style="font-size: 13px; font-weight: 700">Your Partner</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px; max-width: 310px">
+      <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; letter-spacing: -0.5px">You've both responded.</h1>
+      <div style="font-size: 15px; line-height: 1.5; color: #5D5A6E"><br></div>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #E2E0EA; border-radius: 18px; padding: 16px; display: flex; gap: 12px; align-items: flex-start; text-align: left">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E6DB4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M12 21s-7-4.4-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"></path></svg>
+      <div style="font-size: 14px; line-height: 1.5; color: #1E1C2A">Open it together, in person or on a call, when you both have enough time to discuss anything that comes up. Different answers are normal.</div>
+    </div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <a href="#reveal" style="display: flex; justify-content: center; align-items: center; height: 52px; border-radius: 14px; background: #2E6DB4; color: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none">Reveal together</a>
+    <button type="button" style="height: 48px; border-radius: 14px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #1E1C2A; font-family: inherit; font-weight: 700; font-size: 15px" data-toast="Reminder set for 9pm tonight.">Remind us tonight at 9pm</button>
+  </div>
+</div>
+</section>
+<section class="screen" id="s-reveal" data-route="reveal" hidden>
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F6FB; color: #1E1C2A; font-family: 'DM Sans', system-ui, sans-serif; padding: 24px 20px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px">
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <div style="font-size: 13px; font-weight: 700; color: #5D5A6E">Day 12</div>
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -0.5px">Side by side</h1>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <div style="background: #E3EEFA; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 12px; font-weight: 700; color: #1D4E80">You</div>
+      <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 34px; line-height: 1; color: #1D4E80" id="rvScore">4</div>
+      <div style="font-size: 13px; color: #1D4E80" id="rvLabel">Close</div>
+    </div>
+    <div style="background: #FDF4CF; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 12px; font-weight: 700; color: #6E5400">Your Partner</div>
+      <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 34px; line-height: 1; color: #6E5400">2</div>
+      <div style="font-size: 13px; color: #6E5400">A little distant</div>
+    </div>
+  </div>
+  <div style="background: #FFFFFF; border: 1px solid #E2E0EA; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; flex-direction: column; gap: 3px">
+      <div style="font-size: 12px; font-weight: 700; color: #6E5400">Your Partner noticed you…</div>
+      <div style="font-size: 14px; line-height: 1.4; color: #76738A">Partner's answer here</div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 3px">
+      <div style="font-size: 12px; font-weight: 700; color: #1D4E80">You noticed your partner…</div>
+      <div style="font-size: 14px; line-height: 1.4; color: #76738A" id="rvNoticed">Your answer here</div>
+    </div>
+    <div style="height: 1px; background: #E2E0EA"></div>
+    <div style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5D5A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+      <span><strong>You flagged:</strong>&nbsp;<span id="rvFlag">External factor: Midterm on Tuesday.</span><br><strong>Your Partner marked:</strong>&nbsp;Something felt off.</span>
+    </div>
+  </div>
+  <div data-go="debrief1" role="link" tabindex="0" style="cursor: pointer; background: #1D4E80; color: #FFFFFF; border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px">
+    <div style="font-size: 13px; line-height: 1.45">Set time for conflict debrief tonight here</div>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="font-size: 13px; font-weight: 700; color: #5D5A6E">Suggested discussion topics based on answers</div>
+    <button type="button" style="min-height: 44px; text-align: left; border-radius: 12px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #1E1C2A; font-family: inherit; font-size: 14px; padding: 8px 12px"><i>"How did your external factor influence your relationship? Was the stress well handled?"</i></button>
+    <button type="button" style="min-height: 44px; text-align: left; border-radius: 12px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #1E1C2A; font-family: inherit; font-size: 14px; padding: 8px 12px"><i>"You and your partner had different closeness scores. What made each of you pick the score you did, and why?"</i></button>
+    <button type="button" style="min-height: 44px; text-align: left; border-radius: 12px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #1E1C2A; font-family: inherit; font-size: 14px; padding: 8px 12px"><i>"Was there anything you wanted to discuss that wasn't covered by the survey questions?"</i></button>
+  </div>
+  <a href="#today" style="display: flex; justify-content: center; align-items: center; gap: 8px; height: 52px; flex-shrink: 0; border-radius: 14px; background: #2E6DB4; color: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Mark day 12 done</a>
+</div>
+</section>
+<section class="screen" id="s-debrief1" data-route="debrief1" hidden>
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F6FB; color: #1E1C2A; font-family: 'DM Sans', system-ui, sans-serif; padding: 20px 20px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <a href="#reveal" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #FFFFFF; border: 1px solid #E2E0EA; color: #1E1C2A">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </a>
+    <div style="display: flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 700; color: #5D5A6E; background: #E8EEF6; border-radius: 999px; padding: 6px 10px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Private until you both submit</div>
+    <div style="width: 44px"></div>
+  </div>
+  <div style="background: #FFFFFF; border: 1px solid #E2E0EA; border-radius: 16px; padding: 0 6px 0 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px">
+    <div style="display: flex; gap: 10px; align-items: center; font-size: 14px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E6DB4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+      <span><strong>Tonight, 8:30pm</strong> · in-person</span>
+    </div>
+    <button type="button" style="height: 44px; padding: 0 8px; border: 0; background: transparent; color: #2E6DB4; font-family: inherit; font-weight: 700; font-size: 13px; text-decoration: underline" data-toast="Changing the time isn’t part of this trial.">Change</button>
+  </div>
+  <div style="height: 6px; border-radius: 3px; background: #E2E0EA; display: flex"><div style="width: 33%; background: #1D4E80; border-radius: 3px"></div></div>
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <div style="font-size: 13px; font-weight: 700; color: #5D5A6E; letter-spacing: 0.6px; text-transform: uppercase">Conflict debrief · Step 1 of 3</div>
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; letter-spacing: -0.4px">Your perspective</h1>
+  </div>
+  <div style="font-size: 13px; line-height: 1.4; color: #5D5A6E; font-style: normal">Before you start: stop, breathe, and decide what the goal is for this conversation.<br></div>
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <label for="what" style="font-weight: 700; font-size: 15px">What happened?</label>
+    <div style="font-size: 12px; line-height: 1.35; color: #5D5A6E; font-style: normal">Avoid making judgements of your partner.&nbsp; "You checked your phone while I was talking" is fine, but not "You're dismissive."</div>
+    <textarea id="what" rows="1" style="box-sizing: border-box; border-radius: 12px; border: 1px solid #D6D3E0; padding: 9px 12px; font-family: inherit; font-size: 14px; line-height: 1.4; color: #1E1C2A; background: #FFFFFF; resize: none" placeholder="Your answer here"></textarea>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <label for="felt" style="font-weight: 700; font-size: 15px">How did you feel? Start with "I felt..."</label>
+    <textarea id="felt" rows="1" style="box-sizing: border-box; border-radius: 12px; border: 1px solid #D6D3E0; padding: 9px 12px; font-family: inherit; font-size: 14px; line-height: 1.4; color: #1E1C2A; background: #FFFFFF; resize: none" placeholder="I felt..."></textarea>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <label for="did" style="font-weight: 700; font-size: 15px">What did you do, or how did you react?</label>
+    <textarea id="did" rows="1" style="box-sizing: border-box; border-radius: 12px; border: 1px solid #D6D3E0; padding: 9px 12px; font-family: inherit; font-size: 14px; line-height: 1.4; color: #1E1C2A; background: #FFFFFF; resize: none" placeholder="Your answer here"></textarea>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <label for="convey" style="font-weight: 700; font-size: 15px">What were you trying to convey? What did you mean?</label>
+    <textarea id="convey" rows="1" style="box-sizing: border-box; border-radius: 12px; border: 1px solid #D6D3E0; padding: 9px 12px; font-family: inherit; font-size: 14px; line-height: 1.4; color: #1E1C2A; background: #FFFFFF; resize: none" placeholder="Your answer here"></textarea>
+  </div>
+  <a href="#debrief2" style="display: flex; justify-content: center; align-items: center; gap: 8px; height: 52px; flex-shrink: 0; border-radius: 14px; color: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none; background-color: #2e6db4">Next</a>
+</div>
+</section>
+<section class="screen" id="s-debrief2" data-route="debrief2" hidden>
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F6FB; color: #1E1C2A; font-family: 'DM Sans', system-ui, sans-serif; padding: 20px 20px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <a href="#debrief1" aria-label="Back to step 1" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #FFFFFF; border: 1px solid #E2E0EA; color: #1E1C2A">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </a>
+    <div style="display: flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 700; color: #5D5A6E; background: #E8EEF6; border-radius: 999px; padding: 6px 10px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Private until you both submit</div>
+    <div style="width: 44px"></div>
+  </div>
+  <div style="height: 6px; border-radius: 3px; background: #E2E0EA; display: flex"><div style="width: 66%; background: #1D4E80; border-radius: 3px"></div></div>
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <div style="font-size: 13px; font-weight: 700; color: #5D5A6E; letter-spacing: 0.6px; text-transform: uppercase">Conflict debrief · Step 2 of 3</div>
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; letter-spacing: -0.4px">Your perspective</h1>
+  </div>
+  <div style="font-size: 13px; line-height: 1.4; color: #5D5A6E; font-style: normal">Give your honest thoughts on what your partner was trying to convey, based on your understanding of the situation.</div>
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <label for="meant" style="font-weight: 700; font-size: 15px">What do you think your partner meant?</label>
+    <textarea id="meant" rows="3" style="box-sizing: border-box; border-radius: 12px; border: 1px solid #D6D3E0; padding: 9px 12px; font-family: inherit; font-size: 14px; line-height: 1.4; color: #1E1C2A; background: #FFFFFF; resize: none" placeholder="Your answer here"></textarea>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <label for="took" style="font-weight: 700; font-size: 15px">How did you interpret their words or actions?</label>
+    <textarea id="took" rows="3" style="box-sizing: border-box; border-radius: 12px; border: 1px solid #D6D3E0; padding: 9px 12px; font-family: inherit; font-size: 14px; line-height: 1.4; color: #1E1C2A; background: #FFFFFF; resize: none" placeholder="Your answer here"></textarea>
+  </div>
+  <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+    <legend style="float: left; width: 100%; padding: 0; margin-bottom: 4px; font-weight: 700; font-size: 15px">Were there any external stressors that may have influenced this interaction?</legend>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <button type="button" aria-pressed="true" data-stress="yes" style="height: 44px; border-radius: 12px; border: 2px solid #2E6DB4; background: #E3EEFA; color: #1D4E80; font-family: inherit; font-weight: 700; font-size: 15px">Yes</button>
+      <button type="button" aria-pressed="false" data-stress="no" style="height: 44px; border-radius: 12px; border: 1px solid #D6D3E0; background: #FFFFFF; color: #1E1C2A; font-family: inherit; font-weight: 700; font-size: 15px">No</button>
+    </div>
+    <label for="stress" style="font-size: 13px; font-weight: 700; color: #5D5A6E">Elaborate <span style="font-weight: 400">(optional)</span></label>
+    <textarea id="stress" rows="2" style="box-sizing: border-box; border-radius: 12px; border: 1px solid #D6D3E0; padding: 9px 12px; font-family: inherit; font-size: 14px; line-height: 1.4; color: #1E1C2A; background: #FFFFFF; resize: none" placeholder="Your answer here"></textarea>
+  </fieldset>
+  <a href="#debrief3" style="display: flex; justify-content: center; align-items: center; gap: 8px; height: 52px; flex-shrink: 0; border-radius: 14px; color: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none; background-color: #2e6db4">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Submit my perspective</a>
+</div>
+</section>
+<section class="screen" id="s-debrief3" data-route="debrief3" hidden>
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F6FB; color: #1E1C2A; font-family: 'DM Sans', system-ui, sans-serif; padding: 16px 20px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <a href="#debrief2" aria-label="Back to step 2" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #FFFFFF; border: 1px solid #E2E0EA; color: #1E1C2A">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </a>
+    <div style="font-size: 13px; font-weight: 700; color: #5D5A6E">Discuss</div>
+    <div style="width: 44px"></div>
+  </div>
+  <div style="height: 6px; border-radius: 3px; background: #1D4E80"></div>
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <div style="font-size: 13px; font-weight: 700; color: #5D5A6E; letter-spacing: 0.6px; text-transform: uppercase">Conflict debrief · Step 3 of 3</div>
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; letter-spacing: -0.4px; font-size: 24px">What was meant, what was heard</h1>
+  </div>
+  <div style="background: #FFFFFF; border: 1px solid #E2E0EA; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; flex-direction: column; gap: 3px">
+      <div style="font-size: 12px; font-weight: 700; color: #1D4E80">What you meant</div>
+      <div style="font-size: 14px; line-height: 1.4; color: #76738A"><span id="cmpMeant">[Answer from the previous screen displayed]</span></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 3px">
+      <div style="font-size: 12px; font-weight: 700; color: #EDC93F">How your partner took it</div>
+      <div style="font-size: 14px; line-height: 1.4; color: #76738A">Partner's answer here</div>
+    </div>
+    <div style="height: 1px; background: #E2E0EA"></div>
+    <div style="display: flex; flex-direction: column; gap: 3px">
+      <div style="font-size: 12px; font-weight: 700; color: #edc93f">What your partner meant</div>
+      <div style="font-size: 14px; line-height: 1.4; color: #76738A">Partner's answer here</div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 3px">
+      <div style="font-size: 12px; font-weight: 700; color: #1D4E80">How you took it</div>
+      <div style="font-size: 14px; line-height: 1.4; color: #76738A"><span id="cmpTook">[Answer from the previous screen displayed]</span></div>
+    </div>
+  </div>
+  <div style="background: #FFFFFF; border: 1px solid #E2E0EA; border-radius: 14px; padding: 8px 14px; display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.4">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5D5A6E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+    <span id="cmpStress">You selected <strong>yes</strong> for external stressors; your partner selected <strong>no</strong>. This may be worth discussing further.</span>
+  </div>
+  <div style="background: #FFFFFF; border: 1px solid #E2E0EA; border-radius: 18px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px">
+    <div style="font-size: 13px; font-weight: 700; color: #1e1c2a">Take turns</div>
+    <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.4">
+      <li>One at a time, make sure to focus on the topic at hand.</li>
+      <li>Ask clarifying questions, and confirm that you are understanding what they mean correctly.</li>
+      <li>Swap when the speaker feels understood.</li>
+    </ol>
+  </div>
+  <div style="background: #FFFFFF; border: 1px solid #D6D3E0; border-radius: 12px; padding: 8px 12px; font-size: 13px; line-height: 1.4">Finish with a request, not a demand: "Next time, could we ___?"</div>
+  <div style="font-size: 12px; line-height: 1.4; color: #5D5A6E; text-align: center; font-style: italic">Working through a disagreement is how couples grow. What matters is that it is handled healthily.<br></div>
+  <label style="display: flex; gap: 12px; align-items: center; min-height: 40px; font-size: 14px; cursor: pointer">
+    <input type="checkbox" style="width: 22px; height: 22px; margin: 0; accent-color: #2E6DB4; flex-shrink: 0">
+    <span>We both feel heard</span>
+  </label>
+  <a href="#today" style="display: flex; justify-content: center; align-items: center; gap: 8px; height: 52px; flex-shrink: 0; border-radius: 14px; background: #2E6DB4; color: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Close debrief</a>
+</div>
+</section>
+<section class="screen" id="s-obslist" data-route="obslist" hidden>
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F6FB; color: #1E1C2A; font-family: 'DM Sans', system-ui, sans-serif; padding: 24px 20px 28px; display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <a href="#today" aria-label="Back to today" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #FFFFFF; border: 1px solid #E2E0EA; color: #1E1C2A">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </a>
+    <div style="display: flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 700; color: #5D5A6E; background: #E8EEF6; border-radius: 999px; padding: 6px 10px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Private until Sunday</div>
+    <div style="width: 44px"></div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <div style="font-size: 13px; font-weight: 700; color: #2E6DB4; letter-spacing: 0.6px; text-transform: uppercase">Week 2</div>
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; letter-spacing: -0.4px">Observation List</h1>
+    <div style="font-size: 14px; line-height: 1.45; color: #5D5A6E">Things your partner did that you noticed and appreciated, but didn't say anything about at the time.</div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <div style="background: #FFFFFF; border: 1px solid #E2E0EA; border-radius: 14px; padding: 12px; display: flex; gap: 10px; align-items: center">
+      <div style="font-size: 12px; font-weight: 700; color: #1D4E80; background: #E3EEFA; border-radius: 8px; padding: 6px 0; width: 40px; text-align: center; flex-shrink: 0">Mon</div>
+      <div style="font-size: 14px; line-height: 1.4">Did the dishes after I cooked</div>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #E2E0EA; border-radius: 14px; padding: 12px; display: flex; gap: 10px; align-items: center">
+      <div style="font-size: 12px; font-weight: 700; color: #1D4E80; background: #E3EEFA; border-radius: 8px; padding: 6px 0; width: 40px; text-align: center; flex-shrink: 0">Wed</div>
+      <div style="font-size: 14px; line-height: 1.4">Texted to ask how my presentation went</div>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #E2E0EA; border-radius: 14px; padding: 12px; display: flex; gap: 10px; align-items: center">
+      <div style="font-size: 12px; font-weight: 700; color: #1D4E80; background: #E3EEFA; border-radius: 8px; padding: 6px 0; width: 40px; text-align: center; flex-shrink: 0">Thu</div>
+      <div style="font-size: 14px; line-height: 1.4; flex-grow: 1">Picked me up from the library at 2 AM</div>
+
+    </div>
+  </div>
+  <div style="background: #FFFFFF; border: 2px solid #2E6DB4; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+    <div style="font-weight: 700; font-size: 15px">Add something you noticed</div>
+    <fieldset style="border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+      <legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Which day?</legend>
+      <button type="button" aria-pressed="false" style="height: 44px; border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 12px; padding: 0; border: 1px solid #D6D3E0; background: #FFFFFF; color: #1E1C2A">Mon</button>
+<button type="button" aria-pressed="false" style="height: 44px; border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 12px; padding: 0; border: 1px solid #D6D3E0; background: #FFFFFF; color: #1E1C2A">Tue</button>
+<button type="button" aria-pressed="false" style="height: 44px; border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 12px; padding: 0; border: 1px solid #D6D3E0; background: #FFFFFF; color: #1E1C2A">Wed</button>
+<button type="button" aria-pressed="false" style="height: 44px; border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 12px; padding: 0; border: 1px solid #D6D3E0; background: #FFFFFF; color: #1E1C2A">Thu</button>
+<button type="button" aria-pressed="true" style="height: 44px; border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 12px; padding: 0; border: 2px solid #2E6DB4; background: #2E6DB4; color: #FFFFFF">Fri</button>
+<button type="button" aria-pressed="false" style="height: 44px; border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 12px; padding: 0; border: 1px solid #D6D3E0; background: #FFFFFF; color: #1E1C2A">Sat</button>
+<button type="button" aria-pressed="false" style="height: 44px; border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 12px; padding: 0; border: 1px solid #D6D3E0; background: #FFFFFF; color: #1E1C2A">Sun</button>
+    </fieldset>
+    <label for="entry" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">What did they do?</label>
+    <textarea id="entry" rows="2" style="box-sizing: border-box; border-radius: 12px; border: 1px solid #D6D3E0; padding: 9px 12px; font-family: inherit; font-size: 14px; line-height: 1.4; color: #1E1C2A; background: #FFFFFF; resize: none" placeholder="What did they do?"></textarea>
+    <div style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.4">
+      <div style="font-size: 12px; color: #5D5A6E">Describe what they did, not what kind of person they are.</div>
+      <div style="display: flex; gap: 8px; align-items: center; color: #1D4E80">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span style="color: #598857">"Made me breakfast before my exam"</span></div>
+      <div style="display: flex; gap: 8px; align-items: center; color: #8A2B1E">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg><span style="color: #952B1C">"You're always so thoughtful"</span></div>
+    </div>
+    <button type="button" style="height: 48px; border-radius: 14px; border: 0; background: #2E6DB4; color: #FFFFFF; font-family: inherit; font-weight: 700; font-size: 15px" data-add="entry">Add to my list</button>
+  </div>
+  <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #5D5A6E; margin-top: auto"><span><br></span>
+    <a href="#obsswap" style="font-weight: 700">Lists swap Sunday</a>
+  </div>
+</div>
+</section>
+<section class="screen" id="s-obsswap" data-route="obsswap" hidden>
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F3F6FB; color: #1E1C2A; font-family: 'DM Sans', system-ui, sans-serif; padding: 20px 20px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <a href="#obslist" aria-label="Back to your list" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #FFFFFF; border: 1px solid #E2E0EA; color: #1E1C2A">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </a>
+    <div style="font-size: 13px; font-weight: 700; color: #5D5A6E">Sunday · Week 2</div>
+    <div style="width: 44px"></div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; letter-spacing: -0.4px">What your partner noticed this week</h1>
+    <div style="font-size: 14px; line-height: 1.45; color: #5D5A6E">Small things you did that they saw, even if they didn't say so at the time.</div>
+  </div>
+  <div style="background: #FDF4CF; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+    <div style="font-size: 12px; font-weight: 700; color: #6E5400">Your Partner's list · 4 things</div>
+    <div style="background: #FFFFFF; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center">
+      <div style="font-size: 12px; font-weight: 700; color: #6E5400; background: #FDF4CF; border-radius: 8px; padding: 6px 0; width: 40px; text-align: center; flex-shrink: 0">Mon</div>
+      <div style="font-size: 14px; line-height: 1.4; color: #76738A; font-style: italic">Partner's entry here</div>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center">
+      <div style="font-size: 12px; font-weight: 700; color: #6E5400; background: #FDF4CF; border-radius: 8px; padding: 6px 0; width: 40px; text-align: center; flex-shrink: 0">Tue</div>
+      <div style="font-size: 14px; line-height: 1.4; color: #76738A; font-style: italic">Partner's entry here</div>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center">
+      <div style="font-size: 12px; font-weight: 700; color: #6E5400; background: #FDF4CF; border-radius: 8px; padding: 6px 0; width: 40px; text-align: center; flex-shrink: 0">Thu</div>
+      <div style="font-size: 14px; line-height: 1.4; color: #76738A; font-style: italic">Partner's entry here</div>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center">
+      <div style="font-size: 12px; font-weight: 700; color: #6E5400; background: #FDF4CF; border-radius: 8px; padding: 6px 0; width: 40px; text-align: center; flex-shrink: 0">Sat</div>
+      <div style="font-size: 14px; line-height: 1.4; color: #76738A; font-style: italic">Partner's entry here</div>
+    </div>
+  </div>
+  <div style="background: #FFFFFF; border: 1px solid #E2E0EA; border-radius: 16px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E6DB4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M12 21s-7-4.4-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"></path></svg>
+    <div style="font-size: 13px; line-height: 1.45">This list is about recognition, not keeping score. An empty list could just mean you said thank you in the moment, and lengths will change week to week.</div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <label for="back" style="font-weight: 700; font-size: 15px">Did anything on their list surprise you? <span style="font-weight: 400; color: #5D5A6E">(optional)</span></label>
+    <textarea id="back" rows="2" style="box-sizing: border-box; border-radius: 12px; border: 1px solid #D6D3E0; padding: 9px 12px; font-family: inherit; font-size: 14px; line-height: 1.4; color: #1E1C2A; background: #FFFFFF; resize: none" placeholder="Your answer here"></textarea>
+  </div>
+  <a href="#today" style="display: flex; justify-content: center; align-items: center; gap: 8px; height: 52px; flex-shrink: 0; border-radius: 14px; background: #2E6DB4; color: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span>Start Next Weeks List<br></span></a>
+</div>
+</section>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="step" id="step"></div>
+  </div>
+</main>
+<script>
+(function () {
+  var NAMES = { today: 'Today', rate: 'Rate yesterday', moments: 'Moments', locked: 'Locked in', reveal: 'Side by side',
+    debrief1: 'Conflict debrief: your perspective', debrief2: 'Conflict debrief: your partner', debrief3: 'Conflict debrief: compare',
+    obslist: 'Observation List', obsswap: 'Swap lists' };
+  var ORDER = Object.keys(NAMES);
+  var box = document.getElementById('screenbox');
+  var toastEl = document.getElementById('toast'), toastTimer;
+
+  function toast(msg) {
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+
+
+  function val(id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+  function fill(id, text, blank) {
+    var e = document.getElementById(id); if (!e) return;
+    var box = e.tagName === 'SPAN' && e.parentElement.tagName === 'DIV' ? e.parentElement : e;
+    if (text) { e.textContent = text; box.style.color = '#1E1C2A'; box.style.fontStyle = 'normal'; }
+    else { e.textContent = blank; box.style.color = '#76738A'; box.style.fontStyle = 'italic'; }
+  }
+  function syncAnswers(id) {
+    if (id === 'reveal') {
+      var on = document.querySelector('#s-rate [data-conn][aria-pressed="true"]');
+      var n = on ? +on.dataset.conn : 4;
+      document.getElementById('rvScore').textContent = n;
+      document.getElementById('rvLabel').textContent = ['Distant', 'A bit apart', 'Okay', 'Close', 'Really close'][n - 1];
+      fill('rvNoticed', val('mine'), 'You left this blank.');
+      var flags = [];
+      var chk = document.getElementById('extChk');
+      if (chk && chk.checked) flags.push('External factor' + (val('outside') ? ': ' + val('outside') : '') + '.');
+      var off = document.querySelector('#s-moments input[data-off]:checked');
+      if (off && off.dataset.off === 'off') flags.push('Something felt off.');
+      if (off && off.dataset.off === 'argument') flags.push('An argument or disagreement.');
+      document.getElementById('rvFlag').textContent = flags.length ? flags.join(' ') : 'Nothing today.';
+    }
+    if (id === 'debrief3') {
+      fill('cmpMeant', val('convey'), 'You left this blank.');
+      fill('cmpTook', val('took'), 'You left this blank.');
+      var yes = document.querySelector('#s-debrief2 [data-stress="yes"]');
+      var st = document.getElementById('cmpStress');
+      if (yes && st) {
+        if (yes.getAttribute('aria-pressed') === 'true') st.innerHTML = 'You selected <strong>yes</strong> for external stressors; your partner selected <strong>no</strong>. This may be worth discussing further.';
+        else st.innerHTML = 'You and your partner both selected <strong>no</strong> for external stressors.';
+      }
+    }
+  }
+
+  // each task resets to its original sample answers once you leave it
+  var SECTIONS = [['rate', 'moments', 'locked', 'reveal'], ['debrief1', 'debrief2', 'debrief3'], ['obslist', 'obsswap']];
+  function sectionOf(id) { for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i].indexOf(id) >= 0) return i; return -1; }
+  var snapshots = {};
+  function takeSnapshots() { document.querySelectorAll('.screen').forEach(function (scr) {
+    var snap = [];
+    scr.querySelectorAll('input, textarea').forEach(function (el) { snap.push([el, el.value, el.checked]); });
+    scr.querySelectorAll('button[aria-pressed]').forEach(function (el) { snap.push([el, el.getAttribute('aria-pressed'), el.getAttribute('style')]); });
+    var lab = scr.querySelector('#connLabel'); if (lab) snap.push([lab, lab.textContent]);
+    snapshots[scr.dataset.route] = snap;
+  }); }
+  function resetSection(i) {
+    SECTIONS[i].forEach(function (rid) {
+      (snapshots[rid] || []).forEach(function (s) {
+        var el = s[0];
+        if (el.tagName === 'BUTTON') { el.setAttribute('aria-pressed', s[1]); el.setAttribute('style', s[2]); }
+        else if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') { el.value = s[1]; el.checked = s[2]; }
+        else el.textContent = s[1];
+      });
+    });
+  }
+  var current = null;
+
+  function show() {
+    var id = (location.hash || '#today').slice(1);
+    if (ORDER.indexOf(id) < 0) id = 'today';
+    if (current && sectionOf(current) >= 0 && sectionOf(current) !== sectionOf(id)) resetSection(sectionOf(current));
+    current = id;
+    document.querySelectorAll('.screen').forEach(function (s) { s.hidden = s.dataset.route !== id; });
+    document.getElementById('step').textContent = 'Screen ' + (ORDER.indexOf(id) + 1) + ' of 10 · ' + NAMES[id];
+    document.querySelectorAll('.flow').forEach(function (f) {
+      f.classList.toggle('on', f.dataset.flow.split(' ').indexOf(id) >= 0);
+    });
+    syncAnswers(id);
+    toastEl.classList.remove('show');
+    fit();
+  }
+
+  // scale the phone so it fits the window
+  function fit() {
+    var phone = document.querySelector('.phone');
+    var small = window.innerWidth <= 520;
+    var availH = window.innerHeight - (small ? 40 : 110);
+    var availW = window.innerWidth - (small ? 16 : 60);
+    var z = Math.min(1, availH / (844 + (small ? 0 : 24)), availW / (390 + (small ? 0 : 24)));
+    if (small) z = Math.min(1, availW / 390);
+    phone.style.zoom = Math.max(0.5, z);
+  }
+
+  // selectable button groups (connection scale, closeness, day picker, yes/no)
+  box.querySelectorAll('.screen').forEach(function (screen) {
+    var parents = new Set();
+    screen.querySelectorAll('button[aria-pressed]').forEach(function (b) { parents.add(b.parentElement); });
+    parents.forEach(function (p) {
+      var btns = Array.prototype.filter.call(p.children, function (c) { return c.tagName === 'BUTTON'; });
+      var on = btns.find(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+      var off = btns.find(function (b) { return b !== on; });
+      if (!on || !off) return;
+      var onStyle = on.getAttribute('style'), offStyle = off.getAttribute('style');
+      btns.forEach(function (b) {
+        if (!b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function () {
+          btns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); x.setAttribute('style', offStyle); });
+          b.setAttribute('aria-pressed', 'true'); b.setAttribute('style', onStyle);
+          if (b.dataset.conn) {
+            var labels = ['Distant', 'A bit apart', 'Okay', 'Close', 'Really close'];
+            var l = document.getElementById('connLabel');
+            if (l) l.textContent = b.dataset.conn + ' · ' + labels[b.dataset.conn - 1];
+          }
+        });
+      });
+    });
+  });
+
+  box.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-toast],[data-go],[data-add]');
+    if (!t) return;
+    if (t.dataset.toast) { e.preventDefault(); toast(t.dataset.toast); }
+    if (t.dataset.go) { location.hash = t.dataset.go; }
+    if (t.dataset.add) {
+      var ta = document.getElementById(t.dataset.add);
+      if (ta && ta.value.trim()) { ta.value = ''; toast('Added to your list. Your partner sees it on Sunday.'); }
+      else toast('Write what they did first.');
+    }
+  });
+  box.addEventListener('keydown', function (e) {
+    var t = e.target.closest('[data-go]');
+    if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); location.hash = t.dataset.go; }
+  });
+
+  document.querySelectorAll('.flow').forEach(function (f) {
+    f.addEventListener('click', function () {
+      if (window.innerWidth <= 900) setTimeout(function () { document.querySelector('.phone').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+    });
+  });
+  window.addEventListener('hashchange', show);
+  window.addEventListener('resize', fit);
+  takeSnapshots();
+  show();
+})();
+</script>
+</body>
+</html>
